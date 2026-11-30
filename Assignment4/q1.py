@@ -53,6 +53,9 @@ best_width, best_C = width_list[bi], C_list[bj]
 print("SVM best kernel width =", round(best_width, 4), " best C =", round(best_C, 4),
       " CV P(error) =", round(svm_cv[bi, bj], 4))
 
+print("SVM CV P(error) vs C at best width:", np.round(svm_cv[bi, :], 4))
+print("SVM CV P(error) vs width at best C:", np.round(svm_cv[:, bj], 4))
+
 svm = SVC(kernel="rbf", C=best_C, gamma=1 / (2 * best_width**2)).fit(Xtr, ytr)
 perr_svm = np.mean(svm.predict(Xte) != yte)
 print("SVM test P(error) =", perr_svm, " support vectors =", svm.n_support_.sum())
